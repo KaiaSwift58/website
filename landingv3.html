@@ -49,14 +49,15 @@
   /* 1 · HERO */
   .hero{min-height:100vh; display:grid; place-items:center; text-align:center; position:relative; padding:100px 0 60px}
   .hero-birds{position:absolute; inset:0; pointer-events:none; z-index:1}
-  .hero-bird{position:absolute; top:108px; width:clamp(52px,6.5vw,88px); height:auto; opacity:.88}
-  .hero-bird.research{left:clamp(18px,5vw,72px); transform:rotate(-10deg)}
-  .hero-bird.advisory{right:clamp(18px,5vw,72px); width:clamp(48px,6vw,78px); transform:rotate(-8deg)}
-  .hero-inner{width:min(860px, calc(100% - 48px)); position:relative; z-index:2}
-  .hero h1{font-family:var(--sans); font-weight:800; font-size:clamp(42px,8.2vw,96px); line-height:1; letter-spacing:var(--wm-track); text-transform:uppercase; margin:0;
+  .hero-bird{position:absolute; top:100px; width:clamp(72px,9vw,120px); height:auto; opacity:.9}
+  .hero-bird.research{left:clamp(14px,4.5vw,64px); transform:rotate(-10deg)}
+  .hero-bird.advisory{right:clamp(14px,4.5vw,64px); width:clamp(66px,8.2vw,108px); transform:rotate(-8deg)}
+  .hero-inner{width:min(860px, calc(100% - 48px)); position:relative; z-index:2; display:flex; flex-direction:column; align-items:center}
+  .hero .brand-block{display:inline-flex; flex-direction:column; align-items:stretch; max-width:100%}
+  .hero h1{font-family:var(--sans); font-weight:800; font-size:clamp(42px,8.2vw,96px); line-height:1; letter-spacing:var(--wm-track); text-transform:uppercase; margin:0; white-space:nowrap;
     opacity:0; transform:translateY(14px); animation:rise 1.2s cubic-bezier(.22,.61,.36,1) .18s forwards}
-  .hero .brand-rule{display:block; width:min(320px,58%); height:4px; margin:18px auto 0; border:0; border-radius:999px;
-    background:linear-gradient(90deg, var(--res-teal) 0%, var(--res-blue) 42%, var(--adv-blue) 68%, var(--adv-navy) 100%);
+  .hero .brand-rule{display:block; width:100%; height:4px; margin:18px 0 0; border:0; border-radius:999px;
+    background:linear-gradient(90deg, var(--res-teal) 0%, var(--res-deep) 55%, var(--adv-navy) 100%);
     opacity:0; transform:translateY(10px); animation:rise 1.2s cubic-bezier(.22,.61,.36,1) .3s forwards}
   .hero .tagline{margin:26px 0 0; font-family:var(--mono); font-weight:600; font-size:clamp(11px,1vw,14px); letter-spacing:.16em; text-transform:uppercase; color:var(--muted-ink);
     opacity:0; transform:translateY(14px); animation:rise 1.2s cubic-bezier(.22,.61,.36,1) .42s forwards; max-width:46ch; margin-left:auto; margin-right:auto}
@@ -81,7 +82,7 @@
   .arms-head h2{font-family:var(--serif); font-weight:700; font-size:clamp(28px,3.4vw,44px); line-height:1.1; margin:0 0 18px}
   .arms-head p{margin:0 auto; color:var(--muted-ink); font-size:17px; max-width:46ch; line-height:1.55}
 
-  .toggle-wrap{display:flex; flex-direction:column; align-items:center; gap:16px; margin:0 auto 22px}
+  .toggle-wrap{display:flex; flex-direction:column; align-items:center; gap:16px; margin:0 auto 40px}
   .toggle-hint{font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--muted-ink); margin:0}
   .toggle{display:inline-flex; padding:5px; border:2px solid var(--line); border-radius:999px; background:rgba(255,255,255,.72);
     position:relative; box-shadow:0 10px 30px -18px rgba(var(--ink-rgb),.45); min-width:min(520px,94vw); gap:4px}
@@ -95,10 +96,10 @@
   .toggle[data-active="advisory"]{border-color:rgba(var(--adv-orange-rgb),.45)}
 
   .arm-stage{position:relative; max-width:1180px; margin:0 auto; min-height:0}
-  .arm-panel{position:absolute; inset:0; display:grid; grid-template-rows:auto 1fr auto; gap:14px;
+  .arm-panel{position:absolute; inset:0; display:grid; grid-template-rows:auto 1fr auto; gap:clamp(28px,4vh,40px);
     opacity:0; visibility:hidden; transform:translateY(14px); transition:opacity .5s ease, transform .5s ease, visibility .5s}
   .arm-panel.show{opacity:1; visibility:visible; transform:none; position:relative}
-  .arm-brand{display:flex; justify-content:center; padding:0}
+  .arm-brand{display:flex; justify-content:center; padding:0 0 4px}
   .arm-logo{display:block; width:min(520px,86vw); height:auto; opacity:.72}
   .arm-body{display:grid; grid-template-columns:1.08fr .92fr; gap:clamp(24px,3.5vw,48px); align-items:stretch}
   .arm-card{border-radius:16px; padding:clamp(26px,3vw,36px); border:1px solid var(--line); box-shadow:0 28px 56px -46px rgba(var(--ink-rgb),.5); text-align:center;
@@ -121,7 +122,7 @@
   .arm-card .arm-copy{margin:0; font-size:clamp(15px,1.15vw,16.5px); line-height:1.6; flex:1}
   .arm-panel.research .arm-copy{color:#3a4a4d}
   .arm-panel.advisory .arm-copy{color:#c9cbdf}
-  .arm-cta-wrap{display:flex; justify-content:center; padding:8px 0 4px}
+  .arm-cta-wrap{display:flex; justify-content:center; padding:4px 0 8px}
   .arm-cta{display:inline-flex; align-items:center; justify-content:center; gap:10px;
     padding:16px 34px; border-radius:10px; font-weight:700; font-size:clamp(15px,1.3vw,17px); transition:transform .18s, background .18s, box-shadow .18s}
   .arm-panel.research .arm-cta{background:var(--res-teal); color:#fff; box-shadow:0 12px 24px -14px rgba(var(--res-teal-rgb),.9)}
@@ -181,9 +182,9 @@
     .nav-links{gap:12px; flex-shrink:0}
     .nav-links a{font-size:12px}
     .hero{padding:88px 0 52px}
-    .hero-bird{top:86px; width:44px}
-    .hero-bird.advisory{width:40px}
-    .hero h1{font-size:clamp(36px,11vw,56px)}
+    .hero-bird{top:82px; width:58px}
+    .hero-bird.advisory{width:52px}
+    .hero h1{font-size:clamp(34px,10.5vw,52px); white-space:normal; text-align:center}
     .hero .tagline{letter-spacing:.12em; font-size:11px; padding:0 8px}
     .arms{padding:72px 0 56px; align-items:start}
     .arms-head{margin-bottom:22px}
@@ -224,8 +225,10 @@
       <img class="hero-bird advisory" src="assets/logos/advisory-bird-black.svg" alt="">
     </div>
     <div class="hero-inner haze">
-      <h1>Swift Centre</h1>
-      <hr class="brand-rule" aria-hidden="true">
+      <div class="brand-block">
+        <h1>Swift Centre</h1>
+        <hr class="brand-rule" aria-hidden="true">
+      </div>
       <p class="tagline">Unparalleled expertise in applied scenario analysis, horizon scanning and forecasting</p>
       <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
       <p class="lede">We apply scientific approaches and the expertise of the top 1% of forecasters in the world, measured, ranked and publicly validated, to help you identify what could happen, and what to do.</p>
